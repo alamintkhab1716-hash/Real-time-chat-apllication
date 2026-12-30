@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Connectify | Real-Time Chat</title>
+
+    <!-- YOUR CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     LOGIN PAGE
+===================================================== -->
+
+<div id="username-page" class="login-page">
+
+    <div class="login-card">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+
+            <h1>Connectify</h1>
+
+            <p>
+                Connect. Chat. Share.
+            </p>
+
+        </div>
+
+
+        <form id="usernameForm">
+
+            <!-- Username -->
+
+            <div class="input-group">
+
+                <label for="nickname">
+                    Username
+                </label>
+
+                <div class="input-wrapper">
+
+                    <i class="fa-regular fa-user"></i>
+
+                    <input
+                            type="text"
+                            id="nickname"
+                            name="nickname"
+                            placeholder="Enter username"
+                            autocomplete="off"
+                            required>
+
+                </div>
+
+            </div>
+
+
+            <!-- Full Name -->
+
+            <div class="input-group">
+
+                <label for="fullname">
+                    Full Name
+                </label>
+
+                <div class="input-wrapper">
+
+                    <i class="fa-regular fa-id-card"></i>
+
+                    <input
+                            type="text"
+                            id="fullname"
+                            name="realname"
+                            placeholder="Enter your full name"
+                            required>
+
+                </div>
+
+            </div>
+
+
+            <!-- Submit -->
+
+            <button
+                    type="submit"
+                    class="primary-button">
+
+                Enter Chat
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     CHAT PAGE
+===================================================== -->
+
+<div id="chat-page"
+     class="chat-container hidden">
+
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- Sidebar Header -->
+
+        <div class="sidebar-header">
+
+            <div class="brand-small">
+
+                <div class="brand-icon-small">
+
+                    <i class="fa-solid fa-comments"></i>
+
+                </div>
+
+                <span>
+                    Connectify
+                </span>
+
+            </div>
+
+
+            <button
+                    type="button"
+                    class="icon-button">
+
+                <i class="fa-solid fa-pen-to-square"></i>
+
+            </button>
+
+        </div>
+
+
+
+        <!-- Search -->
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                    type="text"
+                    placeholder="Search">
+
+        </div>
+
+
+
+        <!-- Stories -->
+
+        <div class="section-title">
+            Stories
+        </div>
+
+
+        <div class="stories">
+
+
+            <!-- Your Story -->
+
+            <div class="story">
+
+                <div class="story-avatar add-story">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </div>
+
+                <span>
+                    Your Story
+                </span>
+
+            </div>
+
+
+            <!-- Story -->
+
+            <div class="story">
+
+                <div class="story-avatar">
+
+                    <img
+                            src="/img/user_icon.png"
+                            alt="User">
+
+                </div>
+
+                <span>
+                    Friends
+                </span>
+
+            </div>
+
+
+            <!-- Story -->
+
+            <div class="story">
+
+                <div class="story-avatar">
+
+                    <img
+                            src="/img/user_icon.png"
+                            alt="User">
+
+                </div>
+
+                <span>
+                    Online
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- Messages -->
+
+        <div class="section-title messages-title">
+
+            Messages
+
+        </div>
+
+
+
+        <!-- IMPORTANT:
+             JavaScript puts users inside this UL
+        -->
+
+        <div class="users-list-container">
+
+            <ul id="connectedUsers"></ul>
+
+        </div>
+
+
+
+        <!-- Current User -->
+
+        <div class="current-user">
+
+
+            <div class="profile-avatar">
+
+                <img
+                        src="/img/user_icon.png"
+                        alt="Profile">
+
+                <span class="online-dot"></span>
+
+            </div>
+
+
+            <div class="profile-info">
+
+                <strong id="connected-user-fullname">
+                </strong>
+
+                <small>
+                    Online
+                </small>
+
+            </div>
+
+
+            <a
+                    href="javascript:void(0)"
+                    id="logout"
+                    class="logout-button">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+            </a>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =================================================
+         CHAT AREA
+    ================================================== -->
+
+    <main class="chat-area">
+
+
+        <!-- Chat Header -->
+
+        <header class="chat-header">
+
+
+            <div class="chat-user-info">
+
+
+                <div class="chat-avatar">
+
+                    <img
+                            src="/img/user_icon.png"
+                            alt="User">
+
+                    <span class="online-dot"></span>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Select a conversation
+                    </h3>
+
+                    <span class="status-text">
+
+                        <span class="status-dot"></span>
+
+                        Active now
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Header Actions -->
+
+            <div class="chat-actions">
+
+
+                <button
+                        type="button"
+                        class="icon-button">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                </button>
+
+
+                <button
+                        type="button"
+                        class="icon-button">
+
+                    <i class="fa-solid fa-video"></i>
+
+                </button>
+
+
+                <button
+                        type="button"
+                        class="icon-button">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                </button>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =================================================
+             MESSAGES
+        ================================================== -->
+
+        <div class="messages-wrapper">
+
+
+            <!-- IMPORTANT:
+                 JavaScript writes messages here
+            -->
+
+            <div id="chat-messages">
+
+                <div class="empty-chat">
+
+                    <div class="empty-chat-icon">
+
+                        <i class="fa-regular fa-comments"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Your Messages
+                    </h3>
+
+
+                    <p>
+                        Select someone from your messages
+                        to start chatting.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             MESSAGE INPUT
+        ================================================== -->
+
+        <form
+                id="messageForm"
+                name="messageForm"
+                class="message-form hidden">
+
+
+            <div class="message-input">
+
+
+                <button
+                        type="button"
+                        class="attachment-button">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </button>
+
+
+                <input
+                        autocomplete="off"
+                        type="text"
+                        id="message"
+                        placeholder="Write a message...">
+
+
+                <button
+                        type="button"
+                        class="emoji-button">
+
+                    <i class="fa-regular fa-face-smile"></i>
+
+                </button>
+
+
+                <button
+                        type="submit"
+                        class="send-button">
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT LIBRARIES
+===================================================== -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.1.4/sockjs.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+
+
+<!-- YOUR JAVASCRIPT -->
+
+<script src="/js/main.js"></script>
+
+
+</body>
+
+</html>
